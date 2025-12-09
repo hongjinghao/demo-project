@@ -98,3 +98,41 @@ export function findMax(numbers: number[]): number {
   // BUG: What happens with empty array?
   return Math.max(...numbers);
 }
+
+/**
+ * Calculate the nth Fibonacci number
+ * Uses iterative approach for better performance and to avoid stack overflow
+ * @param n The position in the Fibonacci sequence (0-indexed)
+ * @returns The nth Fibonacci number
+ * @throws Error if n is negative
+ * @example
+ * fibonacci(0) // returns 0
+ * fibonacci(1) // returns 1
+ * fibonacci(6) // returns 8
+ */
+export function fibonacci(n: number): number {
+  // Input validation
+  if (n < 0) {
+    throw new Error('Fibonacci is not defined for negative numbers');
+  }
+  
+  if (!Number.isInteger(n)) {
+    throw new Error('Fibonacci requires an integer input');
+  }
+  
+  // Base cases
+  if (n === 0) return 0;
+  if (n === 1) return 1;
+  
+  // Iterative calculation for efficiency
+  let prev = 0;
+  let current = 1;
+  
+  for (let i = 2; i <= n; i++) {
+    const next = prev + current;
+    prev = current;
+    current = next;
+  }
+  
+  return current;
+}
