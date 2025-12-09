@@ -4,7 +4,7 @@
  * Many functions are not tested, and edge cases are missing
  */
 
-import { add, subtract, multiply, divide, factorial, isPrime, average, findMax } from '../src/utils/math';
+import { add, subtract, divide, isPrime, fibonacci } from '../src/utils/math';
 
 describe('Math Utilities', () => {
   // Basic tests for add function
@@ -60,4 +60,38 @@ describe('Math Utilities', () => {
 
   // No tests for findMax function!
   // This function also has issues with empty arrays
+
+  describe('fibonacci', () => {
+    it('should return 0 for n=0', () => {
+      expect(fibonacci(0)).toBe(0);
+    });
+
+    it('should return 1 for n=1', () => {
+      expect(fibonacci(1)).toBe(1);
+    });
+
+    it('should calculate fibonacci for small numbers', () => {
+      expect(fibonacci(2)).toBe(1);
+      expect(fibonacci(3)).toBe(2);
+      expect(fibonacci(4)).toBe(3);
+      expect(fibonacci(5)).toBe(5);
+      expect(fibonacci(6)).toBe(8);
+    });
+
+    it('should calculate fibonacci for larger numbers', () => {
+      expect(fibonacci(10)).toBe(55);
+      expect(fibonacci(15)).toBe(610);
+      expect(fibonacci(20)).toBe(6765);
+    });
+
+    it('should throw error for negative numbers', () => {
+      expect(() => fibonacci(-1)).toThrow('Fibonacci is not defined for negative numbers');
+      expect(() => fibonacci(-5)).toThrow('Fibonacci is not defined for negative numbers');
+    });
+
+    it('should throw error for non-integer inputs', () => {
+      expect(() => fibonacci(3.5)).toThrow('Fibonacci requires an integer input');
+      expect(() => fibonacci(1.1)).toThrow('Fibonacci requires an integer input');
+    });
+  });
 });
